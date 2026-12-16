@@ -13,3 +13,14 @@
 h1 {
   text-align: center;
 }
+
+.flash {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { background-color: white; }
+  50% {background-color: red; }
+  100% {background-color: white; }
+
+}

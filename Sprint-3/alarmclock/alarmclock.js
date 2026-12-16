@@ -4,6 +4,12 @@ function setAlarm() {
 
   let timeLeft = Number(input.value);
 
+  document.body.classList.remove("flash");
+
+  document.getElementById("stop").addEventListener("click", function () {
+    document.body.classList.remove("flash");
+  }, { once: true }); 
+
   // shows the time right away
   let minutes = Math.floor(timeLeft / 60);
   let seconds = timeLeft % 60;
@@ -17,9 +23,11 @@ function setAlarm() {
     seconds = timeLeft % 60;
     heading.innerText = "Time Remaining: " + String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0")
 
-  if (timeLeft === 0 ) {
+  if (timeLeft <= 0 ) {
     clearInterval(intervalId);
     playAlarm();
+    document.body.style.backgroundColor = "red";
+    document.body.classList.add("flash");
   }
   }, 1000);
 }
