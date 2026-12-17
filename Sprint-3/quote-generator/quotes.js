@@ -1,3 +1,12 @@
+
+function showRandomQuote() {
+  const randomQuote = pickFromArray(quotes);
+
+  document.getElementById("quote").textContent = randomQuote.quote;
+  document.getElementById("author").textContent = randomQuote.author;
+
+}
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
@@ -491,3 +500,7 @@ const quotes = [
 ];
 
 // call pickFromArray with the quotes array to check you get a random quote
+
+showRandomQuote();
+
+  document.getElementById("new-quote").addEventListener("click", showRandomQuote);
